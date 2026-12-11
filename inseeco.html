@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INSEE CO. — Synthetic Human Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--p:#10141a;--l:#39424d;--t:#e8ecef;--m:#8e99a5;--r:#ef3b48;--c:#4fe0d2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px 'Saira Semi Condensed','IBM Plex Sans Thai',sans-serif}
+button{font:inherit;color:var(--t);background:#171d24;border:1px solid var(--l);padding:7px 14px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--c)}button:disabled{opacity:.35;cursor:default}
+#lobby{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.art{position:relative;width:min(100vw,177.7vh)}.art img{width:100%;display:block}
+.art button{position:absolute;left:4.5%;width:17%;height:5.2%;opacity:0;padding:0}.art button:hover,.art button:focus-visible{opacity:1;background:#ef3b4830;color:transparent;border-color:var(--r)}
+#mm{display:none;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px}@media(max-width:800px){#mm{display:flex}}
+header,nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--l)}
+header b{font-size:21px;margin-right:auto}nav{gap:4px}nav .on{border-color:var(--c);background:#123036}
+main{max-width:1200px;margin:auto;padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+section{background:var(--p);border:1px solid var(--l);padding:13px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.w{grid-column:1/-1}h3{margin:0 0 8px}p{margin:5px 0;color:var(--m)}
+i.f{width:100px;height:80px;float:left;margin-right:10px;background:url(faces.jpg)}
+.map{position:relative}.map img{width:100%;display:block;filter:brightness(.7)}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#a71925e0;border-color:#ff8189;padding:3px 8px;font-size:13px}
+.bar{height:6px;background:#29313a;margin:6px 0}.bar div{height:100%;background:var(--c)}
+.lg{position:fixed;right:10px;bottom:10px;z-index:9}#co{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+#set{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:20}#set[hidden]{display:none}
+#set .bx{background:var(--p);border:1px solid var(--l);padding:18px;width:min(92vw,380px)}#set label{display:block;margin:14px 0}#set input[type=range]{width:100%;accent-color:var(--c)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#ld{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;color:#fff}
+#ld .lw{position:relative;width:min(100vw,177vh)}#ld img{width:100%;display:block;transform-origin:50% 42%;transition:transform 1.3s cubic-bezier(.55,0,.85,.35)}
+#ld .lb{position:absolute;left:25%;right:25%;bottom:11%;text-align:center;letter-spacing:.12em;font-size:clamp(11px,1.6vw,16px)}
+#ld .tr{height:6px;background:#2a2f36;margin-top:8px}#ld .tr div{height:100%;width:0;background:#ef3b48}
+#ld.go .lb{opacity:0;transition:opacity .3s}#ld.go{opacity:0;transition:opacity .8s}
+header b{display:flex;align-items:center;gap:10px}header b img{height:36px;width:auto}
+.ban{height:clamp(160px,26vw,320px);background-size:cover;background-position:center;padding:0}
+.st{display:grid;gap:12px;align-content:start}.hq,.wm{display:grid;gap:12px;align-items:start}.hq{grid-template-columns:1fr minmax(280px,1fr)}.wm{grid-template-columns:minmax(250px,.8fr) 1.6fr}
+canvas.gl{width:100%;aspect-ratio:1;display:block}.inc{display:block;width:100%;text-align:left;margin:5px 0}.inc.on{border-color:var(--r);background:#2a1519}
+@media(max-width:800px){.hq,.wm{grid-template-columns:1fr}}
+#clk,.clk{padding:7px 14px;border:1px solid var(--c);background:#0d1f23;color:var(--c);font-variant-numeric:tabular-nums}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-content:start}.rs{grid-template-columns:1.6fr 1fr}
+.cd3{perspective:700px;padding:6px 0}.cd3 canvas{width:100%;display:block;background:#05080b;border:1px solid var(--c);box-shadow:0 0 18px #4fe0d255}
+canvas.c3{width:100%;display:block}.lg2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:6px}
+.sel{border-color:var(--c)!important;background:#123036!important}.rt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin.pg{background:#12633fe6;border-color:#4ade80}.pin.pa{background:#7a5410e6;border-color:#f5b84a}.pin.ps{outline:2px solid #fff}
+.br{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:8px;margin:6px 0;font-size:13px}.br span{color:var(--m)}.br i{display:block;height:10px;background:linear-gradient(90deg,#1c6a64,var(--c))}
+.godov{position:fixed;inset:0;z-index:30;background:#000;animation:gf 1.5s}.godov img{width:100%;height:100%;object-fit:cover;animation:gz 16s linear forwards}
+.gc{position:absolute;left:0;right:0;bottom:7%;text-align:center;text-shadow:0 0 14px #000;padding:0 16px}.godov h2{letter-spacing:.25em;color:#ff4455;font-size:clamp(22px,4.5vw,48px);margin:0 0 8px}.godov p{color:#fff}
+@keyframes gz{to{transform:scale(1.12)}}@keyframes gf{from{opacity:0}}
+@media(max-width:800px){.rs{grid-template-columns:1fr}}
+.tm .pin:not(.pg):not(.pa){background:#26303ce6;border-color:#6b7a8c}
+#toasts{position:fixed;right:10px;top:64px;z-index:15;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ts{background:#10141af2;border:1px solid var(--l);border-left:4px solid var(--m);padding:9px 12px;width:min(320px,88vw);animation:ti .3s}.ts.r{border-left-color:var(--r)}.ts.c{border-left-color:var(--c)}.ts.a{border-left-color:#f5b84a}
+@keyframes ti{from{opacity:0;transform:translateX(30px)}}.godov.w h2{color:#fff}
+canvas.hum,canvas.base{width:100%;display:block;background:#04070a}canvas.hum{aspect-ratio:4/3}canvas.base{aspect-ratio:16/9}canvas.code{width:100%;display:block;aspect-ratio:4/3;background:#05080b;border:1px solid var(--c)}
+#game .cult{border-color:var(--r);background:#1a0c0f}.cult h3{color:#ff6470}.cult .bar div{background:var(--r)}
+.rw,.mil{display:grid;gap:12px;align-items:start}.rw{grid-template-columns:1fr 1fr}.mil{grid-template-columns:1fr 1fr}.sub{color:var(--m);font-size:13px;margin:0 0 8px}
+@media(max-width:800px){.rw,.mil{grid-template-columns:1fr}}
+.scan{position:absolute;inset:0;overflow:hidden;pointer-events:none}.scan::before{content:'';position:absolute;top:0;bottom:0;width:16%;left:-16%;background:linear-gradient(90deg,transparent,#4fe0d226 60%,#4fe0d280 98%,#ffffffb0);animation:swp 5s linear infinite}
+@keyframes swp{to{left:100%}}.wmap .pin::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border:2px solid #ef3b48;border-radius:50%;transform:translate(-50%,-50%);animation:rip 2.2s ease-out infinite;pointer-events:none}
+.wmap .pin.gr::after{border-color:#4ade80}@keyframes rip{to{width:130px;height:130px;opacity:0}}
+.pin.gr{background:#12633fe6;border-color:#4ade80}.inc.gr{border-left:4px solid #4ade80}.ts.g{border-left-color:#4ade80}
+</style></head><body>
+<div id="lobby"><div class="art"><img id="bg" src="menu_th.jpg" alt="INSEE CO."><img id="co" src="co.jpg" alt=""></div><div id="mm"></div></div>
+<div id="game" hidden></div><div id="set" hidden></div><div id="toasts"></div><div id="ld"><div class="lw"><img src="logo.jpg" alt="INSEE CO."><div class="lb"><div id="lt"></div><div class="tr"><div id="lp"></div></div></div></div></div><button class="lg" data-a="lang"></button>
+<script>
+const $=s=>document.querySelector(s),KEY='insee1',rnd=n=>Math.random()*n|0;
+let lang='th';try{lang=localStorage.getItem('inseeLang')||'th'}catch(e){}
+const t=(en,th)=>lang=='th'?th:en;
+const NAMES=['Reni Kamisato','Alex Mercer','Sora Hayashi','Daisuke Tanaka','Mika Tachibana','Kai Nakamura'];
+const REG=[['N. America',18,37],['Europe',51,30],['Asia',79,39],['S. America',29,65],['Africa',53,63],['Oceania',86,79]];
+const KINDS=['Cult ritual','Terror attack','Civil unrest','Forbidden tech theft','Biohazard leak','Internal sabotage','Supply cache'];
+const TECH=[['Synthetic Human Development',120,0,'Unlocks the next research tier'],['Enhanced Neural Interface',220,1,'Officers add more to missions'],['Synthetic Soldier Project',250,1,'Troops are 35% stronger'],['Railgun Technology',300,1,'+15% mission success'],['Regenerative Biotechnology',350,2,'Halves troop losses'],['Adaptive Synthetic AI',400,2,'Investigations reveal more']];
+const RT=['อเมริกาเหนือ','ยุโรป','เอเชีย','อเมริกาใต้','แอฟริกา','โอเชียเนีย'];
+const KT=['พิธีกรรมลัทธิ','การก่อการร้าย','จลาจล','การขโมยเทคโนโลยีต้องห้าม','เชื้อชีวภาพรั่วไหล','การก่อวินาศกรรมภายใน','คลังเสบียงลับ'];
+const TT=[['พัฒนามนุษย์สังเคราะห์','ปลดล็อกงานวิจัยขั้นถัดไป'],['ส่วนเชื่อมต่อประสาทขั้นสูง','เจ้าหน้าที่ช่วยภารกิจได้มากขึ้น'],['โครงการทหารสังเคราะห์','ทหารแข็งแกร่งขึ้น 35%'],['เทคโนโลยีเรลกัน','โอกาสสำเร็จ +15%'],['ชีวเทคโนโลยีฟื้นฟู','ลดการสูญเสียทหารครึ่งหนึ่ง'],['AI สังเคราะห์ปรับตัว','การสืบสวนได้ข้อมูลมากขึ้น']];
+const TABS={HQ:'กองบัญชาการ',Personnel:'บุคลากร',Military:'กองทัพ',Research:'วิจัย',Trade:'การค้า','World map':'แผนที่โลก'};
+const rn=(i,l=lang)=>l=='th'?RT[i]:REG[i][0],kn=(i,l=lang)=>l=='th'?KT[i]:KINDS[i],tn=(n,j,l=lang)=>l=='th'?TT[n][j]:TECH[n][j?3:0];
+let S,tab='HQ',sel=null;
+const fresh=()=>({min:480,cult:10,god:0,h:[],inv:[0,0,0,0,0],cs:[0,0,0,0,0],mk:[1,1,1,1,1],tg:0,tr:0,tp:0,tn:0,day:1,money:5000,rp:100,troops:60,gear:1,trust:70,stab:80,intel:0,lab:1,done:[],off:[0,1,2].map(i=>({i,lv:3-i,busy:0})),inc:[{r:2,k:0,lv:1,t:4}],log:[{en:'Day 1: You are now director of INSEE CO.',th:'วันที่ 1: คุณเป็นผู้อำนวยการ INSEE CO. แล้ว'}],end:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const say=(en,th)=>{toast(en,th,/Supply|secured/.test(en)?'g':/reported|unanswered|failed|Warning/.test(en)?'r':/success|completed|joined|destroyed/.test(en)?'c':'a');if(/reported|unanswered|completed|Warning/.test(en))narr(en,th);S.log.unshift({en:'Day '+S.day+': '+en,th:'วันที่ '+S.day+': '+th});S.log.length=Math.min(S.log.length,8)};
+const has=n=>S.done.includes(n);
+const pay=c=>S.money>=c&&(S.money-=c,true);
+const chance=(lv,o)=>Math.max(5,Math.min(95,Math.round(25+S.troops*(has(2)?1.35:1)*S.gear/5+o.lv*(has(1)?7:4)+(has(3)?15:0)-lv*13)));
+function check(){if(S.end)return;if(S.trust<=0){S.img='lost.jpg';S.imgT='NOTHING REMAINS ANYMORE';S.end={en:'The public turned against INSEE CO. The organization is dissolved.',th:'ประชาชนต่อต้าน INSEE CO. องค์กรถูกยุบ'}}else if(S.stab<=0||S.cult>=100){S.img='god.jpg';S.imgT='THAT IS NOT GOD';S.end={en:'The false god has risen. Humanity has crossed the boundary.',th:'พระเจ้าจอมปลอมถือกำเนิดแล้ว มนุษยชาติข้ามเส้นที่ไม่อาจย้อนกลับ'}};S.trust=Math.min(100,S.trust);S.stab=Math.min(100,S.stab)}
+const A={
+next(){S.day++;S.cult=Math.min(100,S.cult+.5+S.day*.02);S.money+=INC();S.rp+=40*S.lab;S.off.forEach(o=>o.busy=0);
+ S.inc=S.inc.filter(x=>{if(--x.t>0)return true;if(x.g){say('Supply cache lost in '+rn(x.r,'en'),'เสบียงใน'+rn(x.r,'th')+'หายไป');return false}if(!x.k)S.cult+=6;S.stab-=4+x.lv*3;S.trust-=3+x.lv*2;say(kn(x.k,'en')+' in '+rn(x.r,'en')+' went unanswered.','ไม่ได้รับมือ'+kn(x.k,'th')+'ใน'+rn(x.r,'th'));return false});
+ const sp=()=>{const free=REG.map((_,i)=>i).filter(i=>!S.inc.some(x=>x.r==i));if(!free.length)return;const gr=Math.random()<.22,x={r:free[rnd(free.length)],k:gr?6:rnd(6),g:gr?1:0,lv:gr?1+rnd(3):Math.min(5,1+rnd(2)+(S.day/8|0)),t:gr?4:Math.max(2,3-(S.day/25|0))};S.inc.push(x);say(kn(x.k,'en')+(x.g?' found in ':' reported in ')+rn(x.r,'en')+'.','พบ'+kn(x.k,'th')+'ใน'+rn(x.r,'th'))};
+ if(Math.random()<Math.min(.97,.55+S.day*.012))sp();if(S.day>12&&Math.random()<.5)sp();if(S.day>30&&Math.random()<.5)sp();if(S.cult>=75&&!S.wc){S.wc=1;say('Warning: false god progress above 75%','คำเตือน: ความคืบหน้าพระเจ้าจอมปลอมเกิน 75%')}if(S.cult<60)S.wc=0;if(S.trust<25&&!S.wt){S.wt=1;say('Warning: public trust is critically low','คำเตือน: ความเชื่อมั่นประชาชนต่ำวิกฤต')}if(S.trust>=40)S.wt=0},
+train(){if(pay(600)){S.troops+=15;say('15 troops trained.','ฝึกทหารเพิ่ม 15 นาย')}},
+gear(){if(pay(1500*S.gear)){S.gear=+(S.gear+.25).toFixed(2);say('Weapons upgraded.','อัปเกรดอาวุธแล้ว')}},
+recruit(){const i=S.off.length;if(i<6&&pay(1200)){S.off.push({i,lv:1,busy:0});say(NAMES[i]+' joined.',NAMES[i]+' เข้าร่วมองค์กร')}},
+drill(i){const o=S.off[i];if(!o.busy&&pay(400*o.lv)){o.lv++;o.busy=1}},
+lab(){if(pay(2000*S.lab))S.lab++},
+pr(){if(pay(800)){S.trust+=8;say('Public briefing restored some trust.','การแถลงข่าวช่วยฟื้นความเชื่อมั่น')}},
+res(n){if(S.rp>=TECH[n][1]){S.rp-=TECH[n][1];S.done.push(+n);say(TECH[n][0]+' completed.','วิจัยสำเร็จ: '+TT[n][0])}},
+pick(r){sel=+r},tg(i){S.tg=+i},trr(i){S.tr=+i},
+buy(i){i=+i;const c=pxl(S.tr,i)*10;if(S.money>=c&&S.inv.reduce((a,b)=>a+b,0)+10<=CAPF()){S.money-=c;S.inv[i]+=10;S.cs[i]+=c;S.tn++}},
+sell(i){sl(+i,Math.min(10,S.inv[+i]))},sella(i){sl(+i,S.inv[+i])},
+probe(){const o=S.off.find(o=>!o.busy);if(o&&pay(500)){o.busy=1;const g=8+o.lv+(has(5)?8:0);S.intel=Math.min(100,S.intel+g);S.cult=Math.max(0,S.cult-2);say(NAMES[o.i]+' uncovered cult evidence (+'+g+'%).',NAMES[o.i]+' พบหลักฐานของลัทธิ (+'+g+'%)')}},
+send(i){const x=S.inc.find(x=>x.r==sel),o=S.off[i];if(x&&x.g){if(!o.busy)gather(x,o);return}if(!x||o.busy||S.troops<10)return;o.busy=1;
+ const win=rnd(100)<chance(x.lv,o),loss=Math.ceil((win?3:9)*x.lv*(has(4)?.5:1));S.troops=Math.max(0,S.troops-loss);
+ if(win){S.money+=500*x.lv;S.rp+=30*x.lv;S.trust+=3;S.stab+=3;if(!x.k){S.intel=Math.min(100,S.intel+10);S.cult=Math.max(0,S.cult-8)}o.lv++;S.inc=S.inc.filter(y=>y!=x)}else{S.trust-=5;S.stab-=4}
+ say((win?'Mission success':'Mission failed')+' in '+rn(x.r,'en')+'. Troops lost: '+loss+'.',(win?'ภารกิจสำเร็จ':'ภารกิจล้มเหลว')+'ใน'+rn(x.r,'th')+' เสียทหาร '+loss+' นาย')},
+assault(){if(S.intel<100||S.troops<80)return;const o=S.off.reduce((a,b)=>a.lv>b.lv?a:b);
+ if(rnd(100)<chance(5,o)){S.img='win.jpg';S.imgT='ALWAYS THERE FOR YOU';S.end={en:'The cult’s false god is destroyed. You protected humanity in '+S.day+' days.',th:'ทำลายพระเจ้าจอมปลอมสำเร็จ คุณปกป้องมนุษยชาติได้ใน '+S.day+' วัน'}}else{S.troops-=50;S.stab-=15;say('The assault on the cult citadel failed.','การบุกป้อมลัทธิล้มเหลว')}}
+};
+const B=(a,v,t,off)=>`<button data-a="${a}" data-v="${v}" ${off?'disabled':''}>${t}</button>`;
+const box=(h,b,c='')=>`<section class="${c}"><h3>${h}</h3>${b}</section>`;
+const bar=v=>`<div class="bar"><div style="width:${v}%"></div></div>`;
+const logbox=()=>box(t('Notifications','การแจ้งเตือน'),S.log.map(l=>`<p>${l[lang]||l}</p>`).join(''),'w');
+const V={
+HQ:()=>`<div class="hq w"><div class="st">`+box(t('World stability ','เสถียรภาพโลก ')+S.stab+'%',bar(S.stab)+`<p>${t('Public trust','ความเชื่อมั่นประชาชน')} ${S.trust}%</p>`+bar(S.trust)+B('pr',0,t('Hold public briefing ($800)','แถลงข่าว ($800)'),S.money<800))
+ +box(t('Cult investigation ','สืบสวนลัทธิ ')+S.intel+'%',bar(S.intel)+`<p>${t('False god progress','พระเจ้าจอมปลอม')} ${Math.round(S.cult)}%</p>`+bar(S.cult)+t('<p>Reach 100% and field 80 troops to attack the citadel.</p>','<p>สืบให้ครบ 100% และมีทหาร 80 นาย จึงบุกได้</p>')+B('probe',0,t('Investigate ($500, one officer)','สืบสวน ($500 ใช้เจ้าหน้าที่ 1 คน)'),S.money<500||S.intel>=100||!S.off.some(o=>!o.busy))+B('assault',0,t('Assault citadel','บุกป้อมลัทธิ'),S.intel<100||S.troops<80),'cult')
+ +box(t('Daily budget','งบประจำวัน'),`<p>${t('Income','รายได้')} $${INC()}, ${t('research','แต้มวิจัย')} +${40*S.lab}</p>`+B('lab',0,t('Upgrade laboratory ($','อัปเกรดแล็บ ($')+2000*S.lab+')',S.money<2000*S.lab))+chartBox('hq')+`</div>${globe(t('Global status','สถานการณ์โลก'))}</div>`,
+Personnel:()=>S.off.map((o,i)=>box(NAMES[o.i],`<i class="f" style="background-position:-${o.i*100}px 0"></i><p>${t('Level','เลเวล')} ${o.lv}</p><p>${o.busy?t('Busy until tomorrow','ไม่ว่างจนถึงพรุ่งนี้'):t('On duty','พร้อมปฏิบัติงาน')}</p>`+B('drill',i,t('Train ($','ฝึก ($')+400*o.lv+')',o.busy||S.money<400*o.lv))).join('')+(S.off.length<6?box(t('Recruitment','รับสมัคร'),B('recruit',0,t('Recruit officer ($1200)','รับเจ้าหน้าที่ ($1200)'),S.money<1200)):'')+chartBox('pe'),
+Military:()=>banner('military.jpg')+`<div class="mil w"><div class="st">`+box(t('Troops: ','ทหาร: ')+S.troops,`<p>${t('Train 15 troops per order.','ฝึกทหารครั้งละ 15 นาย')}</p>`+B('train',0,t('Train 15 troops ($600)','ฝึกทหาร 15 นาย ($600)'),S.money<600))+box(t('Weapon level ×','ระดับอาวุธ ×')+S.gear,`<p>${t('Better weapons raise mission success.','อาวุธดีขึ้นเพิ่มโอกาสสำเร็จของภารกิจ')}</p>`+B('gear',0,t('Upgrade ($','อัปเกรด ($')+1500*S.gear+')',S.money<1500*S.gear))+`</div><div class="st"><section><h3>${t('Base recon (3D)','สำรวจฐานทัพ (3 มิติ)')}</h3><canvas class="base"></canvas></section>`+chartBox('mi')+`</div></div>`,
+Trade:()=>tradeView(),
+Research:()=>banner('lab.jpg')+`<div class="rw w"><section><h3>${t('Human research scan (3D)','สแกนงานวิจัยมนุษย์ (3 มิติ)')}</h3><p class="sub">${t('Live structure analysis of synthetic human subjects','วิเคราะห์โครงสร้างมนุษย์สังเคราะห์แบบเรียลไทม์')}</p><canvas class="hum"></canvas></section><section><h3>${t('Research core (live)','แกนวิจัย (ทำงานอยู่)')}</h3><p class="sub">${t('Running processes · completed','กระบวนการที่ทำงานอยู่ · วิจัยสำเร็จ')} ${S.done.length}/${TECH.length}</p><canvas class="code"></canvas></section></div><div class="tg w">`+TECH.map((q,n)=>{const lock=q[2]==1&&!has(0)||q[2]==2&&!(has(1)||has(2));return box(tn(n,0),`<p>${tn(n,1)}</p>`+B('res',n,has(n)?t('Completed','สำเร็จแล้ว'):lock?t('Locked','ยังล็อกอยู่'):t('Research (','วิจัย (')+q[1]+t(' points)',' แต้ม)'),has(n)||lock||S.rp<q[1]))}).join('')+`</div>`,
+'World map':()=>{const x=S.inc.find(x=>x.r==sel);
+ const list=S.inc.length?S.inc.map(y=>`<button class="inc ${y.r==sel?'on':''} ${y.g?'gr':''}" data-a="pick" data-v="${y.r}"><b>${rn(y.r)}</b> ${kn(y.k)} · Lv.${y.lv} · ${y.t} ${t('days','วัน')}</button>`).join(''):`<p>${t('All quiet.','สถานการณ์สงบ')}</p>`;
+ const resp=box(x?kn(x.k)+', '+rn(x.r):t('Select an incident','เลือกเหตุการณ์'),x?(x.g?`<p>${t('Supply cache: send an officer to collect goods. No risk.','คลังเสบียง: ส่งเจ้าหน้าที่ไปเก็บสินค้า ไม่มีความเสี่ยง')}</p>`:`<p>${t('Threat level','ระดับภัย')} ${x.lv}, ${t('days left','เหลือเวลา (วัน)')}: ${x.t}, ${t('needs 10 troops','ต้องใช้ทหาร 10 นาย')}</p>`)+S.off.map((o,i)=>B('send',i,NAMES[o.i]+(x.g?'':' ('+chance(x.lv,o)+'%)'),o.busy||(!x.g&&S.troops<10))).join(''):`<p>${S.inc.length?t('Pick an incident from the list or tap a marker.','เลือกเหตุการณ์จากรายการหรือแตะจุดบนแผนที่'):t('All quiet.','สถานการณ์สงบ')}</p>`);
+ return `<div class="wm w"><div class="st">${globe(t('Global view','มุมมองโลก'))}${box(t('Incidents','เหตุการณ์'),list)}</div><div class="st"><section><div class="map wmap"><img src="map.jpg" alt=""><div class="scan"></div>${S.inc.map(y=>`<button class="pin ${y.g?'gr':''}" data-a="pick" data-v="${y.r}" style="left:${REG[y.r][1]}%;top:${REG[y.r][2]}%">${rn(y.r)} Lv.${y.lv}</button>`).join('')}</div></section>${resp}${chartBox('wm')}</div></div>`}
+};
+function draw(){const g=$('#game');
+ g.innerHTML=`<header><b><img src="logo_t.png" alt="">INSEE CO.</b><span>${t('Day','วันที่')} ${S.day}</span><span>$${S.money}</span><span>${t('Research','วิจัย')} ${S.rp}</span><span>${t('Troops','ทหาร')} ${S.troops}</span><span>${t('Stability','เสถียรภาพ')} ${S.stab}%</span><span>${t('Trust','เชื่อมั่น')} ${S.trust}%</span></header><nav>${Object.keys(V).map(k=>B('tab',k,t(k,TABS[k])+(k=='World map'&&S.inc.length?' ('+S.inc.length+')':''))).join('')}<span class="clk" id="clk"></span><span style="margin-left:auto;display:flex;gap:4px">${B('set',0,t('Settings','ตั้งค่า'))}${B('menu',0,t('Main menu','เมนูหลัก'))}</span></nav><main>${S.end?box(S.end[lang]||S.end,B('new',0,t('Start a new game','เริ่มเกมใหม่')),'w'):V[tab]()}${logbox()}</main>`;
+ const tb=g.querySelector(`nav [data-v="${tab}"]`);if(tb)tb.className='on';if(S.end&&S.img)g.insertAdjacentHTML('beforeend',`<div class="godov ${S.img=='god.jpg'?'':'w'}"><img src="${S.img}" alt=""><div class="gc"><h2>${S.imgT}</h2><p>${S.end[lang]}</p>${B('new',0,t('Start a new game','เริ่มเกมใหม่'))}</div></div>`)}
+function show(on){lobbyFx(!on);$('#lobby').hidden=on;$('#lobby').style.display=on?'none':'';$('#game').hidden=!on;if(on)draw()}
+const MENU=[['cont','Continue','ดำเนินเรื่องต่อ',52.9],['new','New game','เริ่มเกมใหม่',58.7],['set','Settings','การตั้งค่า',64.1]];
+function menu(){$('#bg').src=lang=='th'?'menu_th.jpg':'menu_en.jpg';document.documentElement.lang=lang;document.querySelectorAll('.art button').forEach(b=>b.remove());$('#mm').innerHTML='';
+ MENU.forEach(([a,en,th,y])=>{$('.art').insertAdjacentHTML('beforeend',`<button data-a="${a}" style="top:${y}%">${t(en,th)}</button>`);$('#mm').insertAdjacentHTML('beforeend',B(a,0,t(en,th)))});
+ $('.lg').textContent=t('ภาษาไทย','English')}
+menu();
+
+let cfg={m:.6,s:.9,mute:0,v:1,nar:1};try{Object.assign(cfg,JSON.parse(localStorage.getItem('inseeCfg')))}catch(e){}
+const mus=new Audio(),isFx=()=>!cfg.mute&&cfg.s>0;mus.loop=true;const gm=new Audio();gm.loop=true;
+let ac,inLobby=true,t1,t2;
+function tone(f0,f1,dur,vol,type){if(!isFx())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+dur*.8);g.gain.setValueAtTime(vol*cfg.s,n);g.gain.exponentialRampToValueAtTime(.001,n+dur);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+dur+.02)}catch(e){}}
+function sfx(){tone(190,70,.16,1);tone(420,180,.1,.5,'triangle')}
+function alertSfx(){tone(880,880,.14,.5,'square');setTimeout(()=>tone(660,660,.18,.5,'square'),150)}
+function music(){const on=!cfg.mute&&cfg.m>0;[[mus,inLobby],[gm,!inLobby]].forEach(([a,w])=>{a.volume=cfg.m;if(on&&w){if(a.paused)a.play().catch(()=>{})}else a.pause()})}
+function loop(){clearTimeout(t1);clearTimeout(t2);if(!inLobby)return;t1=setTimeout(()=>{$('#co').style.opacity=1;t2=setTimeout(()=>{$('#co').style.opacity=0;loop()},3800)},40000)}
+function lobbyFx(on){inLobby=on;clearTimeout(t1);clearTimeout(t2);$('#co').style.opacity=0;music();fx(on);if(on)loop()}
+function openSet(){const d=$('#set');d.hidden=false;d.innerHTML=`<div class="bx"><h3>${t('Settings','การตั้งค่า')}</h3>
+<label>${t('Music volume','ระดับเสียงเพลง')}<input type="range" data-k="m" min="0" max="100" value="${cfg.m*100}"></label>
+<label>${t('Sound effects volume','ระดับเสียงเอฟเฟกต์')}<input type="range" data-k="s" min="0" max="100" value="${cfg.s*100}"></label>
+<label>${t('Narration volume','ระดับเสียงบรรยาย')}<input type="range" data-k="v" min="0" max="100" value="${cfg.v*100}"></label>
+<label><input type="checkbox" data-k="nar" ${cfg.nar?'checked':''}> ${t('Voice narration','เปิดเสียงบรรยาย')}</label>
+<label><input type="checkbox" data-k="mute" ${cfg.mute?'checked':''}> ${t('Mute all','ปิดเสียงทั้งหมด')}</label>
+<p>${B('lang',0,t('Language: switch to ภาษาไทย','ภาษา: เปลี่ยนเป็น English'))} ${B('del',0,t('Delete save','ลบเซฟเกม'))}</p><p>${B('close',0,t('Close','ปิด'))}</p></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('button'))sfx()},true);
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;cfg[k]=e.target.type=='checkbox'?+e.target.checked:e.target.value/100;try{localStorage.setItem('inseeCfg',JSON.stringify(cfg))}catch(x){}music()});
+document.addEventListener('change',e=>{if(e.target.dataset.k=='s')sfx()});
+['pointerdown','keydown'].forEach(v=>addEventListener(v,()=>{if((inLobby?mus:gm).paused)music()}));
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);
+const cx=cv.getContext('2d');let P=[],raf;
+const mk=i=>({x:Math.random()*cv.width,y:i?Math.random()*cv.height:cv.height+10,r:.6+Math.random()*1.8,v:.25+Math.random()*.9,s:Math.random()*6.28,w:.3+Math.random()*.8,a:.3+Math.random()*.7});
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P.forEach((q,i)=>{q.y-=q.v;q.s+=.02;q.x+=Math.sin(q.s)*q.w+.15;if(q.y<-10||q.x>cv.width+10)P[i]=mk(0);cx.globalAlpha=q.a*(.6+.4*Math.sin(q.s*3));cx.shadowBlur=q.r*5;cx.shadowColor='#fff';cx.fillStyle='#fff';cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill()});raf=requestAnimationFrame(tick)}
+function fit(){cv.width=innerWidth;cv.height=innerHeight}
+function fx(on){cancelAnimationFrame(raf);cv.style.display=on?'':'none';if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){fit();P=Array.from({length:Math.round(innerWidth/18)+30},()=>mk(1));tick()}}
+addEventListener('resize',()=>{if(inLobby)fit()});
+lobbyFx(true);
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{a,v}=b.dataset;
+ if(a=='lang'){lang=t('th','en');try{localStorage.setItem('inseeLang',lang)}catch(e){}menu();if(!$('#game').hidden)draw();if(!$('#set').hidden)openSet();return}
+ if(a=='set')return openSet();
+ if(a=='close'){$('#set').hidden=true;return}
+ if(a=='del'){if(confirm(t('Delete the saved game?','ลบเซฟเกมหรือไม่?')))try{localStorage.removeItem(KEY)}catch(e){}return}
+ if(a=='cont'){S=Object.assign(fresh(),load()||{});while(S.h.length<2)rec();return show(true)}
+ if(a=='new'){if(load()&&!confirm(t('Start over? Your saved game will be replaced.','เริ่มใหม่? เซฟเดิมจะถูกแทนที่')))return;S=fresh();rec();rec();tab='HQ';save();return show(true)}
+ if(a=='menu'){if(confirm(t('Return to the main menu? Your progress is saved.','กลับไปเมนูหลักหรือไม่? ความคืบหน้าถูกบันทึกไว้แล้ว')))show(false);return}
+ if(a=='tab'){tab=v;narrTab(v)}else{A[a](v);check();save()}
+ draw()};
+
+const banner=u=>`<section class="w ban" style="background-image:url(${u})"></section>`,globe=h=>box(h,'<canvas class="gl"></canvas>');
+const LB=atob('AAAICfff/4AAGgAAAACAAAAAAAAPP+F3/wAAAAAAQADgAAAAAAA4DcAd/wAAAAAGAB/4AYAABAB/u/Af/gAAAAAIADA4AAAAH/EPifwf/wAAA4AIGYAf4eAAP///vZ4P+AAAH/gBm0AAIb4Qf/4f/w8P4AAAH/3/+/4AM//+Gfs//S4PAcAAPecPyOY8P/v8f/8B8DAHAAAA8/gcMEAP///4Pv+DcDgCAAAB8/g4AAAH5//4CA8g8D8AAAAh8//wBgAH+/mAAAYx/j+AAAAwp//wflwf/gMAAAPPv3/AAABQ1//h/+Z/7AMAAAPP///AAABb///3//Z/v4IAAAHv+f5gAAAH//////4/94AAAADHjv8AAAAf//////w//AAAAAF/j/gAAAAP/6+//////AAAAAH/j/AAAAB8Twc/////+IAAAAH/h+AAAAB4F/+f////4QAAAAD/4cAAAABwBP+f///+QQAAAAB//4AAAAAvgD/////mIwAAAAA/+wAAAAB/wB////9HHAAAAAAPgQAAAAD///////wnGAAAAAADgAAAAD////+///hfAAAAAAADiEAAAD///+/X///eAAAAAAAB2BAAAB////f4f//9AAAAAAAAHgAAAB//P/f4H5/gAAAAAAAABgAAAAf///vgHw+BAAAAAAAAAj+AADP8/w8AHAfBAAAADgAAAHzwAAH//C7ADAPAAAIADgAAAHj4AAD//+eADACAgAeABgAAAIB8AAABv/+AAAIAQAfAAAAAAMAfAAAAcP8AAAsEAALgAAYAAIDgYAAAsdwAAAccAABwAAcAAODAeAAAcHgAAAM8AABwAAMAAG+AeAAAP/gAAAObD8AwAAAAAH/wcAAAP/gAAAOQA+AAAAAAAD/y4AAAP/gAAAAwAeAAAEAAAA//4AAAP/iAAAAAAAAAAAAAAAdv4AAAf/GAAAAA2IAAAAAAAAfHwAAAP+GAAAAA+IAAAAAAAAaPgAAAP+MAAAAB78AAAAAAAAb+AAAAP8EAAAAL/+AAAAAAAAf+AAAAH8AAAAAPP/AAAAAAAAf8AAAAH4AAAAAPf7AAAAAAAAf4AAAADwAAAAAO/zAAAAAAAA/wAAAAAAAAAAAODiAAAAAAAA/gAAAAAAAAAAAAA+AAAAAAAAeAAAAAAAAAAAAAAAAYAAAAAAeAAAAAAAAAAAAAAIAQAAAAAAcAAAAAAAAAAAAAAABgAAAAAAcAAAAAAAAAAAAAAADAAAAAAA8AAHwAADvAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAA'),IL=[[40,-100],[50,15],[35,100],[-15,-60],[5,20],[-25,135]],RAD=Math.PI/180;
+const sph=(la,lo)=>[Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD),Math.cos(la*RAD)*Math.cos(lo*RAD)];
+const LAND=[];for(let i=0;i<56*144;i++)if(LB.charCodeAt(i>>3)>>(7-i%8)&1)LAND.push(sph(83.75-2.5*(i/144|0),-178.75+2.5*(i%144)));
+let ang=0;
+function globes(){ang+=.004;document.querySelectorAll('canvas.gl').forEach(c=>{const w=c.clientWidth,d=devicePixelRatio||1;if(!w)return;if(c.width!=Math.round(w*d))c.width=c.height=Math.round(w*d);
+ const g=c.getContext('2d'),C=c.width/2,R=C*.88,ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(.38),st=Math.sin(.38);
+ const pr=(p,k=1)=>{const x=(p[0]*ca+p[2]*sa)*k,z=(-p[0]*sa+p[2]*ca)*k,y=p[1]*k*ct-z*st;return[C+R*x,C-R*y,p[1]*k*st+z*ct]};
+ g.clearRect(0,0,c.width,c.height);
+ const gr=g.createRadialGradient(C-R*.35,C-R*.35,R*.1,C,C,R);gr.addColorStop(0,'#1d2833');gr.addColorStop(1,'#04070a');
+ g.fillStyle=gr;g.beginPath();g.arc(C,C,R,0,7);g.fill();g.strokeStyle='#cfd6dd80';g.lineWidth=d;g.shadowColor='#9fb4c8';g.shadowBlur=14*d;g.stroke();g.shadowBlur=0;
+ g.strokeStyle='#ffffff30';
+ const ln=f=>{let on=0;g.beginPath();for(let i=0;i<=60;i++){const q=pr(f(i/60));if(q[2]>0){on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=1}else on=0}g.stroke()};
+ for(let la=-60;la<=60;la+=30)ln(u=>sph(la,u*360));
+ for(let lo=0;lo<360;lo+=30)ln(u=>sph(-90+u*180,lo));
+ g.fillStyle='#fff';const z=d*1.7;
+ LAND.forEach(p=>{const q=pr(p);if(q[2]>0){g.globalAlpha=.25+.75*q[2];g.fillRect(q[0]-z/2,q[1]-z/2,z,z)}});
+ g.globalAlpha=1;const T=Date.now()/300;
+ (S&&S.inc||[]).forEach(y=>{const p=sph(IL[y.r][0],IL[y.r][1]),a=pr(p);if(a[2]<=0)return;const b=pr(p,1.14),col=y.g?'#4ade80':'#ef3b48';
+  g.strokeStyle=col;g.lineWidth=2*d;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10*d;g.beginPath();g.arc(a[0],a[1],(3.5+Math.sin(T+y.r))*d*(y.r==sel?1.6:1),0,7);g.fill();g.shadowBlur=0;
+  if(y.r==sel){g.strokeStyle='#fff';g.lineWidth=d;g.beginPath();g.arc(a[0],a[1],11*d,0,7);g.stroke()}});
+ })}
+
+const G=[['Rare Metals','โลหะหายาก',100],['Bio-Gel','ไบโอเจล',250],['Energy Cells','เซลล์พลังงาน',60],['Data Chips','ชิปข้อมูล',400],['Med Supplies','เวชภัณฑ์',150]];
+const FR=(r,g)=>.75+((r*7+g*13)%10)/20,pxl=(r,g)=>Math.round(G[g][2]*FR(r,g)*S.mk[g]*(S.inc.some(x=>x.r==r&&!x.g)?1.25:1)),CAPF=()=>100+50*S.lab;
+const f2=v=>Math.round(v*100)/100;
+function sl(i,q){if(q<=0||!S.inv[i])return;const p=pxl(S.tr,i),avg=S.cs[i]/S.inv[i],rev=p*q;S.money+=rev;S.tp+=Math.round(rev-avg*q);S.cs[i]-=avg*q;S.inv[i]-=q;S.tn++}
+function rec(){S.mk=S.mk.map(m=>Math.max(.5,Math.min(1.9,m*(1+(Math.random()-.5)*.1)+(1-m)*.05)));
+ S.h.push({stab:S.stab,trust:S.trust,cult:S.cult,troops:S.troops,gear:S.gear,money:S.money,lvs:S.off.reduce((a,o)=>a+o.lv,0),offn:S.off.length,rdy:S.off.filter(o=>!o.busy).length,inc:S.inc.length,thr:S.inc.reduce((a,x)=>a+x.lv,0),intel:S.intel,tp:S.tp,mk:S.mk.slice()});if(S.h.length>48)S.h.shift()}
+const CHD={hq:()=>[[t('Stability','เสถียรภาพ'),'#4fe0d2',h=>h.stab],[t('Trust','ความเชื่อมั่น'),'#ffffff',h=>h.trust],[t('False god','พระเจ้าจอมปลอม'),'#ef3b48',h=>h.cult]],
+pe:()=>[[t('Total levels','เลเวลรวม'),'#4fe0d2',h=>h.lvs],[t('Officers','เจ้าหน้าที่'),'#ffffff',h=>h.offn],[t('Ready','พร้อมปฏิบัติงาน'),'#f5b84a',h=>h.rdy]],
+mi:()=>[[t('Troops','ทหาร'),'#4fe0d2',h=>h.troops],[t('Weapons','อาวุธ'),'#ef3b48',h=>h.gear],[t('Funds','งบประมาณ'),'#ffffff',h=>h.money]],
+wm:()=>[[t('Incidents','เหตุการณ์'),'#ef3b48',h=>h.inc],[t('Threat','ระดับภัย'),'#f5b84a',h=>h.thr],[t('Intel','ข่าวกรอง'),'#4fe0d2',h=>h.intel]],
+tr:()=>G.map((q,i)=>[t(q[0],q[1]),['#4fe0d2','#ffffff','#f5b84a','#ef3b48','#8aa4ff'][i],h=>h.mk[i]])};
+const chartBox=k=>{const l=S.h[S.h.length-1];return box(t('Statistics (3D, scaled)','สถิติ (3 มิติ ปรับสเกล)'),`<canvas class="c3" data-k="${k}"></canvas><div class="lg2">${CHD[k]().map(s=>`<span style="color:${s[1]}">■ ${s[0]} ${f2(s[2](l))}</span>`).join('')}</div>`)};
+function tradeView(){const g=S.tg,pr=REG.map((_,i)=>pxl(i,g)),mn=Math.min(...pr),mx=Math.max(...pr),lo=pr.indexOf(mn),hi=pr.indexOf(mx),used=S.inv.reduce((a,b)=>a+b,0),vals=G.map((q,i)=>S.inv[i]*pxl(S.tr,i)),val=vals.reduce((a,b)=>a+b,0),vm=Math.max(1,...vals);
+ const gb=G.map((q,i)=>`<button class="${i==g?'sel':''}" data-a="tg" data-v="${i}">${t(q[0],q[1])}</button>`).join(' ');
+ const pins=REG.map((q,i)=>`<button class="pin ${pr[i]==mn?'pg':pr[i]==mx?'pa':''} ${i==S.tr?'ps':''}" data-a="trr" data-v="${i}" style="left:${q[1]}%;top:${q[2]}%">${rn(i)} $${pr[i]}</button>`).join('');
+ const svg=`<svg class="rt" viewBox="0 0 100 50" preserveAspectRatio="none"><line x1="${REG[lo][1]}" y1="${REG[lo][2]/2}" x2="${REG[hi][1]}" y2="${REG[hi][2]/2}" stroke="#4fe0d2" stroke-width=".5" stroke-dasharray="1.5 1"/></svg>`;
+ const rows=G.map((q,i)=>{const p=pxl(S.tr,i);return `<p><b>${t(q[0],q[1])}</b> $${p} · ${t('held','ถือ')} ${S.inv[i]} ${B('buy',i,t('Buy 10','ซื้อ 10'),S.money<p*10||used+10>CAPF())}${B('sell',i,t('Sell 10','ขาย 10'),S.inv[i]<1)}${B('sella',i,t('Sell all','ขายทั้งหมด'),S.inv[i]<1)}</p>`}).join('');
+ const bars=pr.map((p,i)=>`<div class="br"><span>${rn(i)}</span><i style="width:${p/mx*100}%"></i><b>$${p}</b></div>`).join('');
+ const ib=G.map((q,i)=>`<div class="br"><span>${t(q[0],q[1])}</span><i style="width:${vals[i]/vm*100}%"></i><b>$${vals[i]}</b></div>`).join('');
+ const mkt=box(t('Market: ','ตลาด: ')+rn(S.tr),rows);return `<div class="wm w"><div class="st">${mkt}</div><section><h3>${t('Trade map','แผนที่การค้า')}</h3><p>${gb}</p><div class="map tm"><img src="map.jpg" alt="">${svg}${pins}</div><p>${t('Best route: buy in','เส้นทางกำไรสูงสุด: ซื้อที่')} <b>${rn(lo)}</b> → ${t('sell in','ขายที่')} <b>${rn(hi)}</b> (+${Math.round((mx/mn-1)*100)}%). ${t('Regions with incidents pay 25% more.','ภูมิภาคที่มีเหตุการณ์ราคาสูงขึ้น 25%')}</p></section></div>`
+ +box(t('Price by region: ','ราคาแต่ละภูมิภาค: ')+t(G[g][0],G[g][1]),bars)+box(t('Inventory value (bars)','มูลค่าสินค้าในคลัง (แท่ง)'),ib)
+ +box(t('Trade statistics','สถิติการค้า'),`<p>${t('Total profit','กำไรสะสม')}: <b>$${S.tp}</b></p><p>${t('Trades','จำนวนธุรกรรม')}: <b>${S.tn}</b></p><p>${t('Stock value','มูลค่าสต็อก')}: <b>$${val}</b></p><p>${t('Warehouse','คลังสินค้า')}: <b>${used}/${CAPF()}</b></p>`)+chartBox('tr')}
+function c3d(c){const w=c.clientWidth,d=devicePixelRatio||1;if(!w||!S||!S.h||S.h.length<2)return;const Hh=Math.round(w*.5*d),W=Math.round(w*d);if(c.width!=W||c.height!=Hh){c.width=W;c.height=Hh}
+ const g=c.getContext('2d'),sr=CHD[c.dataset.k](),n=sr.length,T=Date.now()/2200,ox=W*.07,oy=Hh*.9,sx=W*.64,sy=Hh*.5,dx=W*(.2+.05*Math.sin(T)),dz=Hh*.2;
+ const P=(x,y,z)=>[ox+x*sx+z*dx,oy-y*sy-z*dz],L=(a,b)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
+ g.clearRect(0,0,W,Hh);g.lineWidth=d;g.strokeStyle='#ffffff26';
+ for(let i=0;i<=10;i++)L(P(i/10,0,0),P(i/10,0,1));for(let j=0;j<=n;j++)L(P(0,0,j/n),P(1,0,j/n));for(let k=1;k<=3;k++)L(P(0,k/3,1),P(1,k/3,1));L(P(0,0,1),P(0,1,1));
+ for(let i=n-1;i>=0;i--){const s=sr[i],raw=S.h.map(s[2]),mn=Math.min(...raw),mx=Math.max(...raw),rg=mx-mn||1,z=(i+.5)/n,pts=raw.map((v,k)=>P(k/(raw.length-1),.1+.8*(v-mn)/rg,z));
+  g.beginPath();g.moveTo(...P(0,0,z));pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(...P(1,0,z));g.closePath();g.fillStyle=s[1]+'26';g.fill();
+  g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=s[1];g.lineWidth=2*d;g.shadowColor=s[1];g.shadowBlur=8*d;g.stroke();g.shadowBlur=0;g.lineWidth=d;g.strokeStyle='#ffffff26';
+  const e=pts[pts.length-1];g.fillStyle=s[1];g.beginPath();g.arc(e[0],e[1],3*d,0,7);g.fill()}}
+const CODE=['synth.dna.sequence(0x3F9A)','neural.bind(layer=7)','for(cell of vat) cell.mutate()','await lab.simulate(batch)','if(rp>=cost) unlock(node)','genome.splice(a,b)','AI.train(epoch++)','railgun.calibrate(0.93)','compile --target=synthetic','checksum 0xA7F3 OK','encrypt(project.AURORA)','return stability>=0.98'];
+function codeDraw(c){const w=c.clientWidth,d=devicePixelRatio||1;if(!w||!S)return;const Hh=Math.round(c.clientHeight*d),W=Math.round(w*d);if(c.width!=W||c.height!=Hh){c.width=W;c.height=Hh}
+ const g=c.getContext('2d'),fs=12*d,lh=fs*1.6,tm=Date.now()/1000*22*d,idx=Math.floor(tm/lh),off=tm%lh,rows=Math.ceil(Hh/lh)+1;g.clearRect(0,0,W,Hh);g.font=fs+'px monospace';
+ for(let i=0;i<rows;i++){const ln=idx+i,y=i*lh-off+lh,a=Math.max(0,Math.min(1,y/(Hh*.2),(Hh-y)/(Hh*.2)));g.globalAlpha=a;g.fillStyle=ln%9==0?'#fff':'#4fe0d2';
+  g.fillText(String(ln%1000).padStart(3,'0')+'  '+CODE[(ln*7+(ln>>2))%CODE.length],10*d,y)}
+ g.globalAlpha=1;const pc=Math.round(S.done.length/TECH.length*100);g.fillStyle='#ef3b48';g.fillRect(10*d,Hh-14*d,(W-20*d)*pc/100,4*d);g.fillStyle='#fff';g.fillText('RESEARCH '+pc+'%',10*d,Hh-20*d)}
+setInterval(()=>{if(!S||$('#game').hidden||S.end||document.hidden||!$('#set').hidden)return;
+ const pm=Math.floor(S.min/360),pd=S.day;S.min+=36;while(S.day<Math.floor(S.min/1440)+1)A.next();check();
+ const rc=Math.floor(S.min/360)!=pm;if(rc)rec();
+ const m=S.min%1440,c=$('#clk');if(c)c.textContent=t('Day','วันที่')+' '+S.day+'  '+String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ if(S.day!=pd||S.end){save();draw()}else if(rc&&tab=='Trade')draw()},500);
+
+const INC=()=>800+S.trust*6;
+function toast(en,th,k){const b=$('#toasts');if(!b)return;const d=document.createElement('div');d.className='ts '+k;d.textContent=t(en,th);b.appendChild(d);while(b.children.length>4)b.firstChild.remove();setTimeout(()=>d.remove(),6000);if(k=='r')alertSfx()}
+let nq=[],nt;
+function narr(en,th){if(!cfg.nar||cfg.mute||cfg.v<=0||!window.speechSynthesis)return;nq.push(t(en,th));clearTimeout(nt);nt=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(nq.splice(0).join('. '));u.lang=lang=='th'?'th-TH':'en-US';const vo=pickVoice();if(vo)u.voice=vo;else u.pitch=1.35;u.volume=Math.min(1,cfg.v);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},60)}
+function mkFig(){const P=[],r=Math.random,add=(x,y,z)=>P.push([x,y,z]);
+ for(let i=0;i<50;i++){const a=r()*6.28,b=Math.acos(2*r()-1);add(.55*Math.sin(b)*Math.cos(a),3.5+.62*Math.cos(b),.5*Math.sin(b)*Math.sin(a))}
+ for(let i=0;i<22;i++){const y=2.9-i*.16;add(0,y,-.1);for(let k=0;k<3;k++)add((r()-.5)*.3,y,-.1+(r()-.5)*.25)}
+ for(let l=0;l<9;l++){const y=2.5-l*.2,rx=1+(l<4?l*.05:-l*.03);for(let k=0;k<16;k++){const a=k/16*6.28;add(rx*Math.cos(a)*(.9+r()*.2),y+(r()-.5)*.05,.6*Math.sin(a)*(.9+r()*.2))}}
+ for(let i=0;i<14;i++)add(-1.5+i*3/13,2.7,0);
+ for(const s of[-1,1])for(let i=0;i<14;i++)add(s*(1.5+i*.02),2.6-i*.26,0);
+ for(let k=0;k<18;k++){const a=k/18*6.28;add(Math.cos(a),-.3+(r()-.5)*.1,.55*Math.sin(a))}
+ for(const s of[-1,1])for(let i=0;i<6;i++)add(s*.5,-.5-i*.2,0);
+ const E=[];for(let i=0;i<P.length;i++){let c=0;for(let j=i+1;j<P.length&&c<3;j++)if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1],P[i][2]-P[j][2])<.45){E.push([i,j]);c++}}
+ return{P,E}}
+let FG;
+function humDraw(c){if(!FG)FG=[mkFig(),mkFig(),mkFig()];const d=devicePixelRatio||1,W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d);if(!W)return;if(c.width!=W||c.height!=H){c.width=W;c.height=H}
+ const g=c.getContext('2d'),T=Date.now()/1000,hot=[];g.clearRect(0,0,W,H);
+ FG.forEach((f,fi)=>{const cx=W*(.2+.3*fi),sc=Math.min(H*.15,W*.085),an=T*(.35+.12*fi)+fi*2,ca=Math.cos(an),sa=Math.sin(an);
+  const Q=f.P.map(p=>{const x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,k=1/(1+z*.09);return[cx+x*sc*k,H*.5+2.3*sc-(p[1]+.5)*sc*k,z]});
+  g.strokeStyle='#ffffff30';g.lineWidth=d;g.beginPath();f.E.forEach(e=>{g.moveTo(Q[e[0]][0],Q[e[0]][1]);g.lineTo(Q[e[1]][0],Q[e[1]][1])});g.stroke();
+  Q.forEach(q=>{g.fillStyle='rgba(255,255,255,'+Math.max(.15,Math.min(1,.85-q[2]*.3))+')';g.fillRect(q[0],q[1],1.8*d,1.8*d)});
+  hot.push(Q[Math.floor(Q.length*.35)],Q[Math.floor(Q.length*.8)])});
+ g.strokeStyle='#ffffff55';hot.forEach((p,i)=>{const q=hot[(i+3)%hot.length];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()});
+ g.strokeStyle='#ef3b48';g.lineWidth=1.5*d;hot.forEach(p=>{g.beginPath();g.arc(p[0],p[1],(13+3*Math.sin(T*3))*d,0,7);g.stroke()});
+ g.fillStyle='#ef3b48';g.font=11*d+'px monospace';g.fillText('SCAN '+(Math.floor(T*7)%100)+'%  SUBJECTS: 3',12*d,18*d)}
+const BASE=[[0,-4,8.4,.4,.7],[0,4,8.4,.4,.7],[-4,0,.4,8.4,.7],[4,0,.4,8.4,.7],[-4,-4,.9,.9,1.6],[4,-4,.9,.9,1.6],[-4,4,.9,.9,1.6],[4,4,.9,.9,1.6],[0,0,.8,.8,3.6],[-2.3,-1.8,2.2,1.1,.9],[-2.3,-.2,2.2,1.1,.9],[2.4,-2,1.6,1.2,.8],[2.6,1.8,1.4,1.4,.7],[-2.2,2.3,1.5,1.1,.7],[.3,-2.5,1,.8,.6],[1.8,-.2,.9,.9,.5]];
+function baseDraw(c){const d=devicePixelRatio||1,W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d);if(!W||!S)return;if(c.width!=W||c.height!=H){c.width=W;c.height=H}
+ const g=c.getContext('2d'),T=Date.now()/1000,an=T*.25,ca=Math.cos(an),sa=Math.sin(an),se=Math.sin(.9),ce=Math.cos(.9),s=H*.07,cx=W*.5,cy=H*.56;
+ const pj=(x,y,z)=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return[cx+X*s,cy+(Z*se-y*ce)*s,Z]};
+ g.clearRect(0,0,W,H);g.lineWidth=d;g.strokeStyle='#ffffff14';
+ for(let i=-6;i<=6;i++){let a=pj(i,0,-6),b=pj(i,0,6);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();a=pj(-6,0,i);b=pj(6,0,i);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ const poly=(pts,f)=>{g.beginPath();pts.forEach((p,i)=>{const q=pj(p[0],p[1],p[2]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fillStyle=f;g.fill();g.strokeStyle='#ffffff55';g.stroke()};
+ BASE.map(b=>({b,z:pj(b[0],0,b[1])[2]})).sort((p,q)=>p.z-q.z).forEach(({b})=>{const[x,z,w,dd,h]=b,x0=x-w/2,x1=x+w/2,z0=z-dd/2,z1=z+dd/2;
+  [[[x1,0,z0],[x1,0,z1],[x1,h,z1],[x1,h,z0],1,0],[[x0,0,z0],[x0,0,z1],[x0,h,z1],[x0,h,z0],-1,0],[[x0,0,z1],[x1,0,z1],[x1,h,z1],[x0,h,z1],0,1],[[x0,0,z0],[x1,0,z0],[x1,h,z0],[x0,h,z0],0,-1]].forEach(f=>{if(-f[4]*sa+f[5]*ca>0)poly(f.slice(0,4),'rgba(60,68,80,.9)')});
+  poly([[x0,h,z0],[x1,h,z0],[x1,h,z1],[x0,h,z1]],'rgba(150,160,175,.8)')});
+ let a=pj(0,3.6,0),b=pj(0,5.2,0);g.strokeStyle='#ef3b48';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+ g.strokeStyle='#ffffff88';g.beginPath();for(let k=0;k<=24;k++){const q=pj(-.3+.9*Math.cos(k/24*6.28),0,2.6+.9*Math.sin(k/24*6.28));k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
+ const sw=T*1.2;a=pj(0,0,0);b=pj(6.5*Math.cos(sw),0,6.5*Math.sin(sw));g.strokeStyle='#ef3b4899';g.lineWidth=2*d;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+ const bw=W*.2,bh=H*.3,L=14*d;g.strokeStyle='#ef3b48';g.lineWidth=2*d;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const x=cx+q[0]*bw,y=cy+q[1]*bh;g.beginPath();g.moveTo(x-q[0]*L,y);g.lineTo(x,y);g.lineTo(x,y-q[1]*L);g.stroke()});
+ g.fillStyle='#ef3b48';g.font='bold '+13*d+'px monospace';g.textAlign='center';g.fillText('TARGET LOCKED',cx,H*.1);g.fillStyle='#fff';g.font=12*d+'px monospace';g.fillText('DISTANCE: 6.8 km',cx,H*.96);
+ g.textAlign='left';g.fillText('NORTH BASE-47',12*d,H*.1);g.fillText('INFANTRY  '+S.troops,12*d,H*.18);g.fillText('WEAPONS   x'+S.gear,12*d,H*.25);g.textAlign='right';g.fillStyle='#ef3b48';g.fillText('THREAT: HIGH',W-12*d,H*.1)}
+
+try{speechSynthesis.getVoices()}catch(e){}
+function pickVoice(){const L=lang=='th'?'th':'en',vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang.toLowerCase().startsWith(L)),F=/female|woman|kanya|narisa|premwadee|google|samantha|zira|aria|jenny|karen|victoria|susan|hazel|libby|sonia|moira|tessa|fiona/i,M=/\bmale\b|alex|david|mark|daniel|james|ichiro|guy|ryan/i;return vs.find(v=>F.test(v.name)&&!M.test(v.name))||vs.find(v=>!M.test(v.name))||null}
+function narrTab(v){const rdy=S.off.filter(o=>!o.busy).length;
+ if(v=='HQ')narr(`Headquarters. World stability ${S.stab} percent. Public trust ${S.trust} percent. ${S.inc.length} active incidents.`,`กองบัญชาการ เสถียรภาพโลก ${S.stab} เปอร์เซ็นต์ ความเชื่อมั่นประชาชน ${S.trust} เปอร์เซ็นต์ มีเหตุการณ์ที่กำลังเกิดขึ้น ${S.inc.length} เหตุการณ์`);
+ else if(v=='Personnel')narr(`Personnel. ${S.off.length} officers, ${rdy} ready for duty.`,`ฝ่ายบุคลากร มีเจ้าหน้าที่ ${S.off.length} คน พร้อมปฏิบัติงาน ${rdy} คน`);
+ else if(v=='Military')narr(`Military. ${S.troops} troops. Weapon level ${S.gear}.`,`ฝ่ายทหาร กำลังพล ${S.troops} นาย ระดับอาวุธ ${S.gear}`)}
+function gather(x,o){o.busy=1;const i=rnd(5),used=S.inv.reduce((a,b)=>a+b,0),q=Math.min(10*(1+x.lv)+rnd(10),CAPF()-used);S.inc=S.inc.filter(y=>y!=x);
+ if(q>0){S.inv[i]+=q;say('Supply cache secured: '+q+' x '+G[i][0],'ได้รับเสบียง: '+G[i][1]+' '+q+' หน่วย')}else{S.money+=800;say('Warehouse full: cache sold for $800','คลังเต็ม ขายเสบียงได้ $800')}}
+(function L(){globes();document.querySelectorAll('canvas.hum').forEach(humDraw);document.querySelectorAll('canvas.base').forEach(baseDraw);document.querySelectorAll('canvas.c3').forEach(c3d);document.querySelectorAll('canvas.code').forEach(codeDraw);requestAnimationFrame(L)})();
+(async()=>{
+const F=[['menu_th.jpg',1],['menu_en.jpg',1],['co.jpg',1],['map.jpg',1],['faces.jpg',.1],['lab.jpg',.2],['collapse.mp3',5],['glitch.mp3',5],['military.jpg',1],['logo_t.png',.1],['god.jpg',1],['win.jpg',1],['lost.jpg',1]],fr=F.map(()=>0);let shown=0;
+const get=async(f,i)=>{try{const r=await fetch(f[0]),L=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;fr[i]=L?Math.min(.99,n/L):.5}fr[i]=1;return new Blob(ch,{type:r.headers.get('content-type')||''})}catch(e){fr[i]=1;return null}};
+const B2=Promise.all(F.map(get));
+const tot=F.reduce((a,f)=>a+f[1],0);
+await new Promise(ok=>{const iv=setInterval(()=>{const tg=F.reduce((a,f,i)=>a+f[1]*fr[i],0)/tot*100;shown=Math.min(tg,shown+Math.max(1.5,(tg-shown)*.12));
+ $('#lp').style.width=shown+'%';$('#lt').textContent=t('LOADING ','กำลังโหลด ')+Math.floor(shown)+'%';if(shown>=100){clearInterval(iv);ok()}},30)});
+const bl=await B2;mus.src=bl[6]?URL.createObjectURL(bl[6]):'collapse.mp3';gm.src=bl[7]?URL.createObjectURL(bl[7]):'glitch.mp3';
+music();$('#ld').classList.add('go');setTimeout(()=>$('#ld').remove(),1000)})();
+</script></body></html>
